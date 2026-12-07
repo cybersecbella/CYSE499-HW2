@@ -5,7 +5,8 @@ Test on public_test.csv and store predictions in public_test_predictions.csv
 Small training data (240) gives these issues:
 - overfitting,
 - class imbalance,
-- evaluation tokens not shown in the training data.
+- evaluation tokens not shown in the training data
+- RLHF has length bias 
 
 Fixes are discussed in stage1_notebook.ipynb
 TLDR: 
