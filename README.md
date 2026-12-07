@@ -9,12 +9,14 @@ Small training data (240) gives these issues:
 
 Fixes are discussed in stage1_notebook.ipynb
 TLDR: 
-- frozen encoder
+- frozen encoder:  all-MiniLM-L6-v2, frozen, max_seq_length=256, normalized embeddings.
 - logistic regression
 
 2 models choices: 1) TF-IDF + Logistic regression 2) Frozen pretrained sentence encoder (all-MiniLM-L6-v2) + class-weighted logistic regression
 
-To run it, run cells in iptnb file 
+hyperparameters used: 5-fold stratified CV (stratified, shuffled, seed 42) on macro-F1, logistic regression with L2 penalty, class_weight="balanced", L-BFGS solver (scikit-learn's default), max_iter=2000, full batch
+
+To run it, run cells in iptnb file or 
 ```
 python predict.py public_test.csv public_test_predictions.csv
 ```
